@@ -8,6 +8,12 @@ public class NetworkOptions
     public bool EnableTls { get; set; } = false;
 
     /// <summary>
+    /// Public base URL that inbound webhooks are reached on (e.g. https://deploy.example.com), for when
+    /// it differs from the domain Haven itself is accessed through. Falls back to <see cref="BuildHost"/>.
+    /// </summary>
+    public string? WebhookBaseUrl { get; set; }
+
+    /// <summary>
     /// IPv4 CIDR block Haven carves per-environment /24 Docker networks out of. Deliberately outside
     /// Docker's own auto-allocation pools (172.17-31.0.0/16, 192.168.0.0/16); change it if it clashes
     /// with your LAN or VPN.
@@ -43,6 +49,24 @@ public class NetworkOptions
         var scheme = EnableTls ? "https" : "http";
         var defaultPort = EnableTls ? 443 : 80;
         return Port != defaultPort ? $"{scheme}://{domain}:{Port}" : $"{scheme}://{domain}";
+    }
+
+    /// <summary>
+    /// Builds the URL external callers should use for a webhook route. Returns the relative route when
+    /// neither <see cref="WebhookBaseUrl"/> nor a domain is configured.
+    /// </summary>
+    public string BuildWebhookUrl(string route)
+    {
+        var path = $"/{route.TrimStart('/')}";
+
+        if (string.IsNullOrWhiteSpace(WebhookBaseUrl))
+            return $"{BuildHost()}{path}";
+
+        var baseUrl = WebhookBaseUrl.Trim().TrimEnd('/');
+        if (!baseUrl.Contains("://", StringComparison.Ordinal))
+            baseUrl = $"https://{baseUrl}";
+
+        return $"{baseUrl}{path}";
     }
 
     public string BuildEndpointRoute(string route)

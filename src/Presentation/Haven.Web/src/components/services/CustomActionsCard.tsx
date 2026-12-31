@@ -80,7 +80,7 @@ export function CustomActionsCard({ projectId, environmentId, serviceId }: Custo
 
   const copyWebhook = async (action: CustomActionDto) => {
     try {
-      await copyToClipboard(action.webhookUrl);
+      await copyToClipboard(new URL(action.webhookUrl, window.location.origin).toString());
       setCopiedId(action.id);
       setTimeout(() => setCopiedId(id => (id === action.id ? null : id)), 2000);
     } catch (err) {

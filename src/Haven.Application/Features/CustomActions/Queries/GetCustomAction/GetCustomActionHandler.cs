@@ -21,7 +21,7 @@ public sealed class GetCustomActionHandler(ICustomActionRepository repository,
 
         var dto = action.ToDto();
 
-        dto.WebhookUrl = networkOptions.CurrentValue.BuildEndpointRoute($"/webhooks/action/{action.Token}");
+        dto.WebhookUrl = networkOptions.CurrentValue.BuildWebhookUrl($"/webhooks/action/{action.Token}");
 
         return Result<CustomActionDto>.Success(dto);
     }

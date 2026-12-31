@@ -27,6 +27,15 @@
       "hour24": "24-hour (13:00)"
     }
   },
+  "webhooks": {
+    "title": "Public Webhook URL",
+    "description": "Set this if webhooks are exposed on a different domain than the one you use to access Haven.",
+    "save": "Save Changes",
+    "fields": {
+      "baseUrl": "Webhook URL",
+      "baseUrlHelp": "Used in generated deploy and custom action webhook URLs. Leave blank to use the instance domain."
+    }
+  },
   "backups": {
     "title": "Backup Configuration",
     "description": "Configure automated backups and Git-based remote storage.",

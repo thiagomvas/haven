@@ -32,7 +32,7 @@ public sealed class GetServiceDashboardHandler(
 
         var state = await stateReader.LoadAsync([service.Id], cancellationToken);
         var dto = service.ToDashboardDto(state);
-        dto.WebhookUrl = BuildWebhookUrl(service.Token);
+        dto.WebhookUrl = networkOptions.CurrentValue.BuildWebhookUrl($"/webhooks/deploy/{service.Token}");
 
         var envVars = await environmentVariableService.BuildVariablesForServiceAsync(query.ServiceId, cancellationToken);
         dto.EnvironmentVariables = envVars.Select(ev => ev.ToDto()).ToList();
@@ -51,12 +51,5 @@ public sealed class GetServiceDashboardHandler(
         }
 
         return Result<ServiceDashboardDto>.Success(dto);
-    }
-
-    private string BuildWebhookUrl(string token)
-    {
-        var path = $"/webhooks/deploy/{token}";
-        var host = networkOptions.CurrentValue.BuildHost();
-        return host is not null ? $"{host}{path}" : path;
     }
 }
