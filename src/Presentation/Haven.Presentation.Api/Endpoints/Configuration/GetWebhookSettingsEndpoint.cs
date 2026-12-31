@@ -1,8 +1,8 @@
 using FastEndpoints;
 
 using Haven.Application.Common.Responses;
-using Haven.Application.Features.Configuration.Queries.GetWebhookSettings;
 using Haven.Application.Features.Configuration.Dtos;
+using Haven.Application.Features.Configuration.Queries.GetWebhookSettings;
 using Haven.Presentation.Api.Extensions;
 
 using Mediator;
