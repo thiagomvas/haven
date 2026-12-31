@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 
 import { InstanceDto } from '@/api/instance';
 import { TimeFormat } from '@/api/setup';
-import { Row } from '@/components/layout';
+import { Row, Stack } from '@/components/layout';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { ErrorAlert } from '@/components/ui/ErrorAlert';
@@ -11,6 +11,8 @@ import { Label } from '@/components/ui/Label';
 import { Spinner } from '@/components/ui/Spinner';
 import { useForm } from '@/hooks/useForm';
 import { useInstance, useUpdateInstance } from '@/hooks/useInstance';
+
+import { WebhookSettingsCard } from './WebhookSettingsCard';
 
 const TIMEZONES: string[] =
   typeof (Intl as any).supportedValuesOf === 'function'
@@ -130,20 +132,23 @@ export function InstancePage() {
   const { data: instance, isLoading } = useInstance();
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t('instance.title')}</CardTitle>
-        <Label variant="muted">{t('instance.description')}</Label>
-      </CardHeader>
-      <CardContent>
-        {isLoading || !instance ? (
-          <Row justify="center">
-            <Spinner />
-          </Row>
-        ) : (
-          <InstanceForm key={JSON.stringify(instance)} current={instance} />
-        )}
-      </CardContent>
-    </Card>
+    <Stack gap="4">
+      <Card>
+        <CardHeader>
+          <CardTitle>{t('instance.title')}</CardTitle>
+          <Label variant="muted">{t('instance.description')}</Label>
+        </CardHeader>
+        <CardContent>
+          {isLoading || !instance ? (
+            <Row justify="center">
+              <Spinner />
+            </Row>
+          ) : (
+            <InstanceForm key={JSON.stringify(instance)} current={instance} />
+          )}
+        </CardContent>
+      </Card>
+      <WebhookSettingsCard />
+    </Stack>
   );
 }

@@ -28,7 +28,7 @@ public sealed class ListCustomActionsForServiceHandler(
         IReadOnlyList<CustomActionDto> dtos = actions.Select(action =>
         {
             var dto = action.ToDto();
-            dto.WebhookUrl = options.BuildEndpointRoute($"/webhooks/action/{action.Token}");
+            dto.WebhookUrl = options.BuildWebhookUrl($"/webhooks/action/{action.Token}");
             return dto;
         }).ToList();
 
